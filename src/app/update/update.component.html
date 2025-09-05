@@ -1,0 +1,19 @@
+
+<div class="main d-flex justify-content-center align-items-center">
+<div class="card shadow-lg p-4 r" style="width: 400px;">
+    <h2 class="text-center mb-4">Reset Password</h2>
+    <form >
+<div class="mb-3"><label class="form-label fw-bold">Enter New Password</label>
+<input  class="form-control mb-3" type="email" [(ngModel)]="password" name="email" required>
+</div>
+<div class="mb-3">
+<label class="form-label fw-bold">Enter Password Again      </label>
+<input class="form-control mb-3" type="password" [(ngModel)]="confirm_password" name="password" required=""> 
+  
+
+</div >
+<button (click)="verifyPassword()" class="btn btn-primary mb-3" type="submit">Reset Password</button>
+<button (click)="Back()" class="btn btn-secondary mb-3" style="margin-left: 10px;">Back</button>
+    </form>
+</div>
+</div>

@@ -1,0 +1,33 @@
+<div class="main d-flex justify-content-center align-items-center">
+<div class="card shadow-lg p-4 r" style="width: 400px;">
+    <h2 class="text-center mb-4">Login</h2>
+    <form #loginForm="ngForm">
+<div class="mb-3"><label class="form-label fw-bold">Email:</label>
+<input email  class="form-control mb-3" type="email" [(ngModel)]="email" name="email" required 
+#mail="ngModel"
+>
+<div class="text-danger" *ngIf="mail.invalid&&mail.touched">
+<div *ngIf="mail.errors?.['required']">Email is Required</div>
+<div *ngIf="mail.errors?.['email']">Invalid Email Format</div>
+</div>
+
+</div>
+<div class="mb-3" >
+<label class="form-label fw-bold">Password:      </label>
+<input class="form-control mb-3" type="password" [(ngModel)]="password" name="password" required
+minlength="6"
+#pass="ngModel"
+> 
+<div class="text-danger" *ngIf="pass.invalid&&pass.touched">
+<div *ngIf="pass.errors?.['required']">Password is Required</div>
+<div *ngIf="pass.errors?.['minlength']">Enter minimum 6 digits</div>
+
+</div>
+  
+
+</div >
+<button (click)="login()" class="btn btn-primary mb-3" type="submit"  [disabled]="loginForm.invalid">Login</button>
+<button (click)="forget()" class="btn btn-secondary mb-3" style="margin-left: 10px;">Forget Password</button>
+    </form>
+</div>
+</div>

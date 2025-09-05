@@ -1,0 +1,15 @@
+<div class="d-flex align-items-center justify-content-center ">
+<div class="card shadow-lg p-4" style="width: 400px; height: 400px;">
+    <h2>Add Students By Excel</h2>
+    <form #excelForm="ngForm" (submit)="saveStudents(excelForm)">
+<label class="form-label mb-2 mt-5 fw-bold">Select Excel File</label>
+<input class="form-control mt-3" type="file" name="file" (change)="OnFileSelected($event)" required>
+<div *ngIf="errorMessage">{{errorMessage}}</div>
+<button class="btn btn-primary mt-5" type="submit">Submit</button>
+<button (click)="Back()" class="btn btn-secondary mt-5" style="margin-left: 30px;">Back</button>
+
+    </form>
+</div>
+
+
+</div>

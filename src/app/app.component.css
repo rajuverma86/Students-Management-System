@@ -1,0 +1,18 @@
+.nav-link {
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+.sidebar 
+{
+  width: 220px ;
+  overflow: hidden;
+}
+.sidebar.collapsed
+{
+  width: 80px;
+}

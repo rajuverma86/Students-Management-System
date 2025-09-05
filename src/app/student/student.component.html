@@ -1,0 +1,168 @@
+
+
+
+
+
+<!-- ------------------list-----------------------------
+  -->
+<div  class="container justify-content-center d-flex mt-6 " >
+  <div class="card shadow p-4" style="max-width: 600px; width: 100%;">
+  <h2 class="text-center mb-4">Add Student</h2> 
+ 
+  <form #studentForm="ngForm"  style="border: 1px solid black;" class="form" >
+ <div style="width: 500px; padding: 20px;" class="row g-0">
+    <!-- Student Info Left-->
+     <div  class="col-md-6  ">
+
+    <div >
+      <label>Name</label>
+      <input type="text" [(ngModel)]="student.name" name="name" class="form-control" required
+      #name="ngModel"
+      pattern="^[a-zA-Z ]*$"
+      >
+      <div *ngIf="name.invalid&&name.touched" class="text-danger">
+<div *ngIf="name.errors?.['required']">Name is Required</div>
+<div *ngIf="name.errors?.['pattern']">Enter Valid Name</div>
+
+      </div>
+    </div>
+ <div >
+      <label>Course</label>
+      <input type="text" [(ngModel)]="student.course" name="course" class="form-control" required 
+      #course="ngModel">
+    <div *ngIf="course.invalid&&course.touched" class="text-danger">Course is Required</div>
+    </div>
+
+    <div>
+      <label>Age</label>
+      <input type="number" [(ngModel)]="student.age" name="age" class="form-control" required
+      #age="ngModel"
+      max="100"
+      min="10"
+      >
+      <div class="text-danger" *ngIf="age.invalid&&age.touched" >
+         <div *ngIf="age.errors?.['required']">Age is Required</div>
+         <div *ngIf="age.errors?.['max']">Age can not be more than 100</div>
+         <div *ngIf="age.errors?.['min']">Age can not be less than 10</div>
+      </div>
+    </div>
+
+    <div >
+      <label>Email</label>
+      <input type="email" [(ngModel)]="student.email" name="email" class="form-control" required
+      email
+      #email="ngModel">
+         <div *ngIf="email.invalid && email.touched" class="text-danger">
+      <div *ngIf="email.errors?.['required']">Email is required</div>
+      <div *ngIf="email.errors?.['email']">Invalid email format</div>
+    </div> 
+    </div>
+    <div>
+<label>Password</label>
+<input type="password" [(ngModel)]="student.password" name="password" class="form-control" required
+#password="ngModel"
+minlength="6"
+><div class="text-danger" *ngIf="password.invalid&&password.touched">
+<div *ngIf="password.errors?.['required']">Password is Required </div>
+<div *ngIf="password.errors?.['minlength']">Enter atleast 6 digits</div>
+    </div>
+</div>
+    <div>
+      <label>Mobile</label>
+      <input type="text" [(ngModel)]="student.mobile_no" name="mobile" class="form-control" required
+      pattern="^[6-9][0-9]{9}$"
+      #mobile="ngModel"
+      >
+      <div class="text-danger " *ngIf="mobile.invalid&&mobile.touched">
+        <div *ngIf="mobile.errors?.['required']">Mobile Number is Required</div>
+        <div *ngIf="mobile.errors?.['pattern']">Enter valid 10 digit Number</div>
+      </div>
+    </div>
+<div class="d-flex justify-content-start mt-4"  >
+    <button  (click)="saveStudent(studentForm)" type="submit" class="me-3 btn btn-primary mt-1"
+    >Save Student</button>
+
+    <button style="margin-left: 20px; " (click)="clear()" class="btn btn-secondary mt-1 "  >Clear</button>
+    
+    </div>
+     <div >
+   <button  class="btn btn-success mt-4 " (click)="excel()">Select Excel File</button>
+
+    </div>
+
+</div>
+<!-- -----------------------------Address-info------------------------------------- -->
+<div  class="col-md-6 ps-5">
+    <h4 class="mt-7">Address</h4>
+    <div >
+      <label>Village</label>
+      <input type="text" [(ngModel)]="student.addresses[0].village" name="village" class="form-control" required
+      #village="ngModel"
+      >
+      <div class="text-danger" *ngIf="village.invalid&&village.touched">Village is required</div>
+
+    </div>
+
+    <div >
+      <label>Pincode</label>
+      <input type="text" [(ngModel)]="student.addresses[0].pincode" name="pincode" class="form-control " required
+      #pincode="ngModel"
+pattern="^[0-9]{6}$"
+      >
+      <div class="text-danger" *ngIf="pincode.invalid&&pincode.touched">
+        <div *ngIf="pincode.errors?.['required']">Pincode is Required</div>
+        <div *ngIf="pincode.errors?.['pattern']">Enter valid 6 digits</div>
+      </div>
+    </div>
+
+    <div >
+      <label>City</label>
+      <input type="text" [(ngModel)]="student.addresses[0].city" name="city" class="form-control" required
+      #city="ngModel"
+      >
+      <div class="text-danger" *ngIf="city.invalid&&city.touched">City is Required</div>
+    </div>
+
+    <div >
+      <label>State</label>
+      <input type="text" [(ngModel)]="student.addresses[0].state" name="state" class="form-control" required
+      #state="ngModel"
+      >
+      <div class="text-danger"*ngIf="state.invalid&&state.touched">State is Required</div>
+    </div>
+
+    <div >
+      <label>Country</label>
+      <input type="text" [(ngModel)]="student.addresses[0].country" name="country" class="form-control" required
+      #country="ngModel"
+      >
+      <div class="text-danger" *ngIf="country.invalid&&country.touched">Country is Required</div>
+    </div>
+<!-- ========================AddressType=============================================== -->
+ <div>
+ <label class="form-label">Address Type</label>
+ <select class="form-select" name="address_type" [(ngModel)]="student.addresses[0].address_type" required="">
+<option value="">Select Address Type</option>
+<option value="CURRENT">current</option>
+<option value="PERMANENT">permanent</option>
+
+ </select>
+<br>    <br>
+</div>
+    <div style="margin-top: -30px;">
+<label>Photo</label>
+<input type="file" name="photo" (change)="onFileSelected($event)" class="form-control" required/>
+ </div>
+    </div >
+    <div *ngIf="errorMessage" class="alert alert-danger ">{{errorMessage}}</div>
+ 
+   
+    </div>
+  </form>
+   </div>
+</div>
+
+
+
+
+

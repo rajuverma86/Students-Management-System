@@ -1,0 +1,71 @@
+<div *ngIf="student" class="card p-4">
+<div class="text-center">
+<img [src]="StudentImgUrl"
+alt="Student Image"
+style="width: 150px; height: 150px;"
+class="img-thumbnail mb-4"
+>
+<form class="text-center" border="1">
+    <div class="text-center" style="margin-left: 180px;">
+    <thead class="text-center " style="width: 100%;margin-left: 200px;">
+        <tr style="color: red;">
+
+            <th class="p-3">Name</th>
+            <th class="p-3">Course</th>
+            <th class="p-3">Age</th>
+            <th class="p-3">Email</th>
+            <th class="p-3">Mobile</th>
+          
+</tr>
+</thead>
+<tbody>
+
+<tr >
+    <td class="p-3">{{student.name}}</td>
+    <td class="p-3">{{student.course}}</td>
+    <td class="p-3">{{student.age}}</td>
+    <td class="p-3">{{student.email}}</td>
+    <td class="p-3">{{student.mobile_no}}</td>
+    </tr>
+   
+
+    </tbody>
+    </div>
+    <br>
+    <h2 class="text-center" style="color: coral; width: 100%;">Addresses</h2>
+    <div class="mt-4 text-center justify-content-center align-items-center" style="margin-left: 120px;">
+    <thead>
+<tr>
+            <th class="p-3">Village</th>
+            <th class="p-3">City</th>
+            <th class="p-3">PinCode</th>
+            <th class="p-3">State</th>
+            <th class="p-3">Country</th>
+            <th>Address Type</th>
+</tr>
+
+    </thead>
+<tbody>
+ <tr *ngFor="let addr of student.addresses">
+    <td class="p-3">{{addr.village}}</td>
+    <td class="p-3">{{addr.city}}</td>
+    <td class="p-3">{{addr.pincode}}</td>
+    <td class="p-3">{{addr.state}}</td>
+    <td class="p-3">{{addr.country}}</td>
+    <td class="p-3">{{addr.address_type}}</td>
+    
+    </tr>
+
+    
+</tbody>
+</div>
+
+
+
+</form>
+
+</div>
+
+
+
+</div>
